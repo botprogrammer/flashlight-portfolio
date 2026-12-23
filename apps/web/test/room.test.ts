@@ -55,8 +55,14 @@ describe('quality', () => {
   });
   it('leaves a fast machine alone and rescues a slow one', () => {
     const fast = new Quality(2), slow = new Quality(2);
-    for (let i = 0; i < 500; i++) { fast.frame(16.7); slow.frame(40); }
-    expect(fast.level).toBe(0); expect(slow.level).toBe(LEVELS.length - 1);
+    // The slow machine's frame time follows the number of pixels it has to fill.
+    for (let i = 0; i < 1000; i++) { fast.frame(16.7); slow.frame(4 + 15 * LEVELS[slow.level]!.pixelRatio ** 2); }
+    expect(fast.level).toBe(0); expect(LEVELS[slow.level]!.pixelRatio).toBe(1);
+  });
+  it('gives quality back when the frame rate is capped and dropping it changes nothing', () => {
+    const capped = new Quality(2);
+    for (let i = 0; i < 1000; i++) capped.frame(33.3);
+    expect(capped.level).toBe(0);
   });
 });
 

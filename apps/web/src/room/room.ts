@@ -289,7 +289,7 @@ export class Room {
     this.renderer.render(this.scene, camera);
   }
 
-  /** Report how long the last frame took. Quality only ever steps down. */
+  /** Report how long the last frame took. Quality steps down while that helps. */
   frameTook(ms: number) { if (this.quality.frame(ms)) { this.applyQuality(); this.resize(); } }
 
   get stats() {

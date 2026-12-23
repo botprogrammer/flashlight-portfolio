@@ -1,4 +1,4 @@
-// Screens that need the relay: the code, pairing, the phone's torch. Also renders public/share.png from the real room.
+// Screens that need the relay: the code, pairing, the phone's torch. Also renders public/share.jpg from the real room.
 // Usage: node tools/screens.mjs <folder>, with the relay on 8787 and the site on 4173.
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -32,5 +32,5 @@ const share = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await share.goto(site); await share.waitForFunction(() => window.flashlight, null, { timeout: 90000 });
 await pin(share); await share.addStyleTag({ content: '#ui, #ring { display: none }' });
 await share.mouse.move(500, 200); await share.mouse.move(520, 215); await share.waitForTimeout(6000);
-await share.screenshot({ path: 'apps/web/public/share.png' });
+await share.screenshot({ path: 'apps/web/public/share.jpg', type: 'jpeg', quality: 86 });
 await browser.close();

@@ -31,7 +31,7 @@ export function pages({ artifact, hasPdf, siteUrl }: Options): Plugin {
     PROJECTS: resume.projects.map(entry).join(''),
     RESUME_URL: artifact ? 'resume.html' : '/resume',
     HOME_URL: artifact ? 'index.html' : '/',
-    SHARE_IMAGE: `${siteUrl}/share.png`,
+    SHARE_IMAGE: `${siteUrl}/share.jpg`,
   };
   return {
     name: 'fill-pages',
