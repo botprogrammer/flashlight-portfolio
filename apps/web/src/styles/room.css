@@ -25,7 +25,7 @@ html, body { overflow: hidden; overscroll-behavior: none; }
 .code rect { fill: var(--paper); }
 .code path { fill: #14120e; shape-rendering: crispEdges; }
 .invitation[data-aside='true'] { inset: auto auto 20px 20px; grid-auto-flow: column; justify-items: start; align-items: center; gap: 14px; background: var(--plate); padding: 12px; border-radius: 6px; }
-.invitation[data-aside='true'] .code { width: 116px; height: 116px; border-radius: 3px; }
+.invitation[data-aside='true'] .code { width: 140px; height: 140px; border-radius: 3px; }
 .invitation[data-aside='true'] .line { font-size: 17px; max-width: 11ch; text-align: left; text-shadow: none; padding-right: 6px; }
 .invitation[data-aside='true'] .line:only-child { max-width: 22ch; }
 @keyframes arrive { from { opacity: 0; } }
@@ -53,7 +53,7 @@ footer .plate { padding: 9px 14px; margin: 0; border: 0; font-size: 14px; line-h
 .notice[data-show='true'] { opacity: 1; }
 .preview { position: absolute; left: 20px; top: 20px; margin: 0; padding: 10px 14px; font-size: 14px; color: #c9c5bb; }
 
-.credits { position: absolute; inset: auto 0 0 0; padding: 150px 48px 40px; background: radial-gradient(ellipse 62vw 460px at 0 100%, rgb(8 8 9 / .95) 40%, rgb(8 8 9 / .72) 66%, transparent); animation: arrive 1.4s ease-out both; }
+.credits { position: absolute; inset: auto 0 0 0; padding: 260px 48px 40px; background: radial-gradient(ellipse 60vw 100% at 0 100%, rgb(8 8 9 / .95) 34%, rgb(8 8 9 / .74) 60%, rgb(8 8 9 / .3) 82%, transparent); animation: arrive 1.4s ease-out both; }
 .credits h1 { margin: 0; font: 58px/1.05 var(--serif); letter-spacing: -.01em; }
 .credits p { margin: 6px 0 0; font-size: 19px; color: #ddd6c8; }
 .credits ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 0; margin: 20px 0 0; font-size: 17px; }

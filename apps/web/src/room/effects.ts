@@ -6,7 +6,7 @@ export function lensPattern() {
   const [c, g] = canvas(512, 512);
   g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512);
   const fall = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-  const stops: [number, string][] = [[0, '#ffffff'], [0.07, '#fff6e6'], [0.17, '#d8bf9a'], [0.32, '#9c8260'], [0.5, '#7a6246'], [0.6, '#765d41'], [0.72, '#4f3e2a'], [0.86, '#231a11'], [1, '#000000']];
+  const stops: [number, string][] = [[0, '#ffffff'], [0.07, '#fff6e6'], [0.17, '#d2b88f'], [0.32, '#917656'], [0.5, '#6f583e'], [0.6, '#6c543a'], [0.72, '#4f3e2a'], [0.86, '#231a11'], [1, '#000000']];
   stops.forEach(([at, colour]) => fall.addColorStop(at, colour));
   g.fillStyle = fall; g.fillRect(0, 0, 512, 512);
   return texture(c);

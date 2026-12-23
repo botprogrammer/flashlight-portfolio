@@ -1,0 +1,17 @@
+# The relay. In Render choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: flashlight-relay
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build -w apps/relay
+    startCommand: node apps/relay/dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      # Render asks for this one: the website's address, for example https://your-site.vercel.app
+      - key: WEB_ORIGIN
+        sync: false

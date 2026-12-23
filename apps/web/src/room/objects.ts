@@ -1,4 +1,4 @@
-import { CircleGeometry, DoubleSide, ExtrudeGeometry, Group, MathUtils, Mesh, MeshStandardMaterial, PlaneGeometry, PointLight, Shape, TorusGeometry, type Object3D } from 'three';
+import { CircleGeometry, DoubleSide, ExtrudeGeometry, Group, MathUtils, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Shape, TorusGeometry, type Object3D } from 'three';
 import type { ObjectId } from '@flashlight/shared';
 import { person, secretNote } from '../content.ts';
 import { abstractPrint, note, resumeSheet, roadPoster, tradeReplay } from './screens.ts';
@@ -19,7 +19,7 @@ const { smoothstep, lerp } = MathUtils;
 
 function monitor(s: Surfaces): Thing {
   const replay = tradeReplay();
-  const glass = new MeshStandardMaterial({ color: '#0b0d10', roughness: 0.82, emissive: '#ffffff', emissiveMap: replay.map, emissiveIntensity: 0, dithering: true });
+  const glass = new MeshPhysicalMaterial({ color: '#050607', roughness: 0.5, specularIntensity: 0.12, emissive: '#ffffff', emissiveMap: replay.map, emissiveIntensity: 0, dithering: true });
   const frame = box(1.06, 0.62, 0.035, s.black, 0, 0.47, 0, 0.012);
   const screen = new Mesh(new PlaneGeometry(1.02, 0.574), glass);
   screen.position.set(0, 0.472, 0.0185);

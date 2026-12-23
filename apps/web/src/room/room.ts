@@ -251,7 +251,7 @@ export class Room {
     const goal = this.torchOn ? 1 : 0;
     this.torchLevel += (goal - this.torchLevel) * approach(this.reduced ? 6 : goal ? 38 : 14, dt);
     const power = this.torchLevel * this.torchDim;
-    torch.intensity = power * 34;
+    torch.intensity = power * 46;
     this.bounce.position.copy(this.spot).addScaledVector(d, -0.55);
     this.bounce.intensity = power * 0.5;
 
