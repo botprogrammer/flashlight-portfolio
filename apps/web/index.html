@@ -1,1 +1,32 @@
-<!doctype html><title>{{TITLE}}</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{TITLE}}</title>
+  <meta name="claude:search" content="An interactive portfolio set in a dark 3D designer's studio. The visitor moves a flashlight beam with the mouse, a finger or the keyboard to find four objects, each opening a short caption about a project, until the room lights come on. Also known as: flashlight portfolio, dark room website, Three.js personal site.">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#06080c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:image" content="{{SHARE_IMAGE}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A torch beam falling across a dark wall">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/src/styles/room.css">
+</head>
+<body>
+  <canvas id="room" aria-hidden="true"></canvas>
+  <div id="vignette"></div>
+  <svg id="ring" viewBox="-40 -40 80 80" aria-hidden="true"><circle r="34"/><circle class="fill" r="34" pathLength="1"/></svg>
+  <main id="ui">
+    <a class="resume plate" href="{{RESUME_URL}}">Just show me the resume</a>
+    <section class="invitation"><p class="line"><span class="by-mouse">Move your mouse to look around</span><span class="by-touch">Drag a finger to look around</span></p></section>
+  </main>
+  <noscript><style>.invitation{display:none!important}</style><p class="noscript">{{NAME}}, {{ROLE}}. The dark room needs JavaScript. <a href="{{RESUME_URL}}">The resume does not.</a></p></noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,1 +1,49 @@
-<!doctype html><title>{{TITLE}}</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}, {{ROLE}}: resume</title>
+  <meta name="description" content="The plain resume of {{NAME}}, {{ROLE}}.">
+  <meta property="og:title" content="{{NAME}}, {{ROLE}}">
+  <meta property="og:image" content="{{SHARE_IMAGE}}">
+  <link rel="icon" href="/icon.svg">
+  <style>
+    body { margin: 0; background: #f4efe4; color: #1f1d19; font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 64px 24px 72px; }
+    h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(38px, 8vw, 56px); letter-spacing: -.01em; }
+    h1 + p { margin: 6px 0 0; font-size: 21px; color: #5a554b; }
+    ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+    ul a { display: inline-block; padding: 8px 0; }
+    section { margin-top: 46px; padding-top: 18px; border-top: 1px solid #cfc6b3; }
+    h2 { font-size: 27px; }
+    article { margin-top: 20px; }
+    h3 { font-size: 21px; }
+    article p { margin: 4px 0 0; max-width: 60ch; }
+    a { color: #7f3a1d; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #7f3a1d; outline-offset: 3px; }
+    #no-3d { display: none; margin: 0 0 32px; padding: 14px 18px; background: #e6dcc6; border-radius: 4px; }
+    #no-3d:target { display: block; }
+    footer { margin-top: 56px; }
+    @media print { body { background: #fff; font-size: 12pt; } main { padding: 0; } footer, #no-3d { display: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="no-3d">This browser can’t show the 3D room, so here is everything that was in it.</p>
+    <header>
+      <h1>{{NAME}}</h1>
+      <p>{{ROLE}}</p>
+      <ul>
+        {{CONTACT}}
+      </ul>
+    </header>
+    <section aria-labelledby="work"><h2 id="work">Work</h2>{{WORK}}
+    </section>
+    <section aria-labelledby="projects"><h2 id="projects">Projects</h2>{{PROJECTS}}
+    </section>
+    <footer><a href="{{HOME_URL}}">Explore the dark room</a></footer>
+  </main>
+</body>
+</html>
