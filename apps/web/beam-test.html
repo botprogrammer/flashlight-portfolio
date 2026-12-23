@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Beam test</title>
+  <link rel="icon" href="/icon.svg">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; color: #b9b9b9; font: 15px/1.6 system-ui, sans-serif; overflow: hidden; }
+    #dot { position: fixed; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px; border-radius: 50%; background: #fff; will-change: transform; }
+    #pair { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; }
+    #pair svg { width: 220px; background: #fff; }
+    dl { position: fixed; left: 24px; bottom: 16px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 0 16px; font-variant-numeric: tabular-nums; mix-blend-mode: difference; }
+    dd { margin: 0; color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="dot"></div>
+  <dl>
+    <dt>Phone updates per second</dt><dd id="ups">0</dd>
+    <dt>Round trip</dt><dd id="rtt">waiting</dd>
+    <dt>Frames per second</dt><dd id="fps">0</dd>
+  </dl>
+  <div id="pair"><p id="say">Waking the relay…</p><div id="qr"></div></div>
+  <script type="module" src="/src/beam-test.ts"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06080c">
+  <meta name="robots" content="noindex">
+  <title>Flashlight</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/src/torch/torch.css">
+</head>
+<body>
+  <main id="torch" data-mode="off">
+    <p id="status" role="status">Connecting…</p>
+    <div class="lens" aria-hidden="true"><i></i></div>
+    <p id="line" aria-live="polite"></p>
+    <div class="controls">
+      <button id="on" disabled>Turn on flashlight</button>
+      <button id="centre" hidden>Re-centre</button>
+      <button id="off" hidden>Turn off</button>
+      <a id="home" href="/" hidden>Look around on this phone instead</a>
+    </div>
+  </main>
+  <noscript><p style="padding:24px">The flashlight needs JavaScript. <a href="/resume">Read the resume</a> instead.</p></noscript>
+  <script type="module" src="/src/torch/main.ts"></script>
+</body>
+</html>

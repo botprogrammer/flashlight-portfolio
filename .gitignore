@@ -6,3 +6,4 @@ playwright-report
 *.local
 .env
 .DS_Store
+dist-e2e
