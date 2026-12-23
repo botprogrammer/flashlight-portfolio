@@ -110,7 +110,7 @@ Measured on 23 December 2026 with `node tools/measure.mjs`.
 | Our own code per frame, full quality | median 1.8 ms, p95 3.4 ms, of the 16.7 ms a 60 fps frame allows |
 | Phone → relay → laptop, all on this machine | median 1.05 ms, p95 1.56 ms |
 | Laptop → phone → laptop, all on this machine | median 0.71 ms, p95 1.71 ms |
-| `/beam-test` with a simulated phone | 30 updates a second, 60 fps, round trip 1.6 ms |
+| `/beam-test` with a simulated phone | 30 updates a second, 60 fps, round trip about 2 ms |
 | First-load JavaScript | 82 KB gzipped (limit 250) |
 | Loaded after | 159 KB for the room, 13 KB for the relay client |
 
