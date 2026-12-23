@@ -23,7 +23,7 @@ interface Arrangement {
 }
 /** The same furniture, set out for a wide screen and for a phone held upright. */
 const WIDE: Arrangement = {
-  view: [5.5, 3.15], eye: 1.5, look: 1.42, half: 3.1, beam: 0.92,
+  view: [5.5, 3.15], eye: 1.5, look: 1.42, half: 3.1, beam: 1.0,
   places: {
     desk: [-0.2, 0, 0.5], monitor: [-0.1, 0.75, 0.42], poster: [-2.02, 1.72, 0], shelf: [1.72, 1.72, 0], chess: [1.8, 1.734, 0.12],
     drawer: [1.42, 0, 0.42], secret: [2.3, 0, 0.02], plant: [-1.72, 0, 0.75, 1.05],
@@ -31,7 +31,7 @@ const WIDE: Arrangement = {
   },
 };
 const TALL: Arrangement = {
-  view: [2.3, 4.2], eye: 1.55, look: 1.36, half: 1.5, beam: 0.56,
+  view: [2.3, 4.2], eye: 1.55, look: 1.36, half: 1.5, beam: 0.62,
   places: {
     desk: [-0.27, 0, 0.5, 0.74], monitor: [-0.34, 0.555, 0.45, 0.8], poster: [-0.55, 1.98, 0, 0.86], shelf: [0.56, 1.8, 0, 0.72], chess: [0.58, 1.811, 0.086, 0.86],
     drawer: [0.76, 0, 0.5, 0.82], secret: [-0.2, 0, 0.02, 0.72], plant: [-1.0, 0, 1.2, 0.72],
@@ -39,7 +39,7 @@ const TALL: Arrangement = {
   },
 };
 
-const DARK = { hemi: 0.2, moon: 0.34 };
+const DARK = { hemi: 0.17, moon: 0.28 };
 const LIT = { hemi: 1.35, moon: 0.3 };
 
 export class Room {
@@ -56,7 +56,7 @@ export class Room {
   private readonly things = makeThings(this.surfaces);
   private readonly furniture = makeFurniture(this.surfaces);
   private readonly shell = new Group();
-  private readonly torch = new SpotLight('#ffdcae', 0, 14, 0.2, 0.55, 1.6);
+  private readonly torch = new SpotLight('#ffdcae', 0, 14, 0.2, 0.8, 1.6);
   private readonly bounce = new PointLight('#ffcf9a', 0, 3.4, 2);
   private readonly ceilingSpot = new SpotLight('#ffdfb4', 0, 9, 1.18, 0.9, 1.5);
   private readonly ceilingFill = new PointLight('#ffe2bd', 0, 9, 1.3);
@@ -103,7 +103,7 @@ export class Room {
     torch.castShadow = true;
     torch.shadow.radius = 2.6;
     torch.shadow.bias = -0.0006; torch.shadow.normalBias = 0.012;
-    torch.shadow.camera.near = 0.6; torch.shadow.camera.far = 10;
+    torch.shadow.camera.near = 0.4; torch.shadow.camera.far = 10;
     ceilingSpot.shadow.mapSize.set(1024, 1024);
     ceilingSpot.shadow.radius = 5; ceilingSpot.shadow.bias = -0.0008; ceilingSpot.shadow.normalBias = 0.02;
     ceilingSpot.shadow.camera.near = 0.2; ceilingSpot.shadow.camera.far = 8;
@@ -241,7 +241,7 @@ export class Room {
 
     // The hand is low and to one side of the eye, and drifts as it turns. That is what makes shadows slide.
     const side = half / WIDE.half;
-    torch.position.set((0.95 - aim.x * 1.15) * side, o.y - 0.38 + aim.y * 0.3, o.z - 1.7);
+    torch.position.set((1.25 - aim.x * 1.75) * side, o.y - 0.5 + aim.y * 0.35, o.z - 2.5);
     torch.target.position.copy(this.spot);
     this.axis.copy(this.spot).sub(torch.position);
     const distance = this.axis.length();
@@ -251,7 +251,7 @@ export class Room {
     const goal = this.torchOn ? 1 : 0;
     this.torchLevel += (goal - this.torchLevel) * approach(this.reduced ? 6 : goal ? 38 : 14, dt);
     const power = this.torchLevel * this.torchDim;
-    torch.intensity = power * 66;
+    torch.intensity = power * 34;
     this.bounce.position.copy(this.spot).addScaledVector(d, -0.55);
     this.bounce.intensity = power * 0.5;
 
@@ -261,7 +261,7 @@ export class Room {
     this.hemi.groundColor.set('#1c1a18').lerp(new Color('#8a7058'), c);
     this.moon.intensity = lerp(DARK.moon, LIT.moon, c);
     this.ceilingSpot.intensity = c * 24;
-    this.ceilingFill.intensity = c * 11;
+    this.ceilingFill.intensity = c * 9;
     this.furniture.setPendant(c);
 
     for (const id of HOT) {

@@ -50,3 +50,28 @@ export async function lightPhone(phone: Page) {
   await button.click();
   await expect(phone.locator('#torch')).toHaveAttribute('data-mode', 'motion');
 }
+
+type Hook = {
+  aim: { x: number; y: number; source: string };
+  state: () => { rects: Record<string, { x: number; y: number; w: number; h: number }>; found: string[]; phase: string; secret: boolean; moved: boolean; link: string };
+  room: { stats: Record<string, unknown>; spot: { x: number; y: number; z: number } };
+};
+declare global { interface Window { flashlight: Hook } }
+
+export const roomReady = (page: Page) => page.waitForFunction(() => window.flashlight, null, { timeout: 90_000 });
+export const state = (page: Page) => page.evaluate(() => { const { found, phase, secret, moved, link } = window.flashlight.state(); return { found, phase, secret, moved, link }; });
+export const beam = (page: Page) => page.evaluate(() => ({ x: window.flashlight.aim.x, y: window.flashlight.aim.y, source: window.flashlight.aim.source }));
+export const centreOf = (page: Page, id: string) => page.evaluate((i) => { const r = window.flashlight.state().rects[i]!; return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }, id);
+
+/** Average brightness, 0 to 255, of real screen pixels around a point. */
+export async function brightness(page: Page, x: number, y: number, size = 40): Promise<number> {
+  const png = (await page.screenshot({ clip: { x: x - size / 2, y: y - size / 2, width: size, height: size } })).toString('base64');
+  return page.evaluate(async (data) => {
+    const img = new Image(); img.src = `data:image/png;base64,${data}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d')!; g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let sum = 0; for (let i = 0; i < d.length; i += 4) sum += (d[i]! + d[i + 1]! + d[i + 2]!) / 3;
+    return sum / (d.length / 4);
+  }, png);
+}

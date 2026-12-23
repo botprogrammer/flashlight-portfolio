@@ -128,9 +128,9 @@ export function resumeSheet(name: string, role: string) {
 export function note(text: string) {
   const [c, g] = canvas(384, 288);
   g.fillStyle = '#f3dfa2'; g.fillRect(0, 0, 384, 288);
-  g.fillStyle = '#2c2a26'; g.textAlign = 'center';
-  g.font = 'italic 40px "Palatino Linotype", Palatino, Georgia, serif';
-  text.split('. ').forEach((line, i, all) => g.fillText(i < all.length - 1 ? `${line}.` : line, 192, 128 + i * 58));
+  g.fillStyle = '#1b1a17'; g.textAlign = 'center';
+  g.font = 'italic 600 50px "Palatino Linotype", Palatino, Georgia, serif';
+  text.split('. ').forEach((line, i, all) => g.fillText(i < all.length - 1 ? `${line}.` : line, 192, 126 + i * 68));
   return texture(c);
 }
 

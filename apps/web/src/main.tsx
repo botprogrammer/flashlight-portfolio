@@ -25,9 +25,11 @@ const goPlain = () => location.replace(`${resumeUrl}#no-3d`);
 function moved() { if (!get().moved) { if (experience) experience.strike(); else set({ moved: true }); } }
 
 const toScreen = (x: number, y: number) => aim.point((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2);
+/** Where the mouse was last seen. Browsers send a move on load, and after layout changes, that nobody made. */
+let seen: { x: number; y: number } | null = null;
 let finger: { lift: number } | null = null;
 addEventListener('pointermove', (e) => {
-  if (touch && e.pointerType === 'mouse') return; // phones send a stray mouse event on load
+  if (touch && e.pointerType === 'mouse') return;
   if (e.pointerType !== 'mouse') {
     if (!finger || !e.isPrimary) return;
     // Raise the light a little above the finger as it drags, so the hand does not hide it.
@@ -35,7 +37,9 @@ addEventListener('pointermove', (e) => {
     toScreen(e.clientX, e.clientY - finger.lift);
     return;
   }
-  if (!e.movementX && !e.movementY && get().moved) return; // layout changes can fake a move
+  const real = seen !== null && (seen.x !== e.clientX || seen.y !== e.clientY);
+  seen = { x: e.clientX, y: e.clientY };
+  if (!real) return;
   toScreen(e.clientX, e.clientY);
   moved();
 });

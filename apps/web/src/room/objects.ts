@@ -46,7 +46,7 @@ function chess(s: Surfaces): Thing {
   const others = ([['rook', 0.23, -0.27, s.ebony], ['pawn', 0.18, -0.165, s.ivory], ['bishop', 0.28, 0.165, s.ebony], ['queen', 0.32, 0.28, s.ivory]] as const)
     .map(([kind, h, x, mat]) => { const p = piece(kind, h, mat); p.position.set(x, 0.035, 0); return p; });
   const g = group(plinth, hero, ...others);
-  const hit = group(box(0.5, 0.4, 0.2, s.ivory, 0, 0.2, 0));
+  const hit = group(box(0.74, 0.4, 0.2, s.ivory, 0, 0.2, 0));
   hit.visible = false;
   g.add(hit);
   return {
@@ -237,8 +237,8 @@ export function makeFurniture(s: Surfaces) {
   const inner = paint('#fff1d6', 0.6, { side: DoubleSide, emissive: '#ffd9a0', emissiveIntensity: 0 });
   const bulb = paint('#fff4e0', 0.4, { emissive: '#ffe2b0', emissiveIntensity: 0 });
   const pendant = group(
-    turned([[0.02, 0.2], [0.035, 0.195], [0.05, 0.15], [0.17, 0.085], [0.25, 0]], enamel),
-    turned([[0.02, 0.19], [0.045, 0.145], [0.163, 0.08], [0.246, 0.001]], inner),
+    turned([[0.02, 0.21], [0.034, 0.205], [0.04, 0.165], [0.06, 0.148], [0.105, 0.128], [0.155, 0.098], [0.198, 0.062], [0.23, 0.024], [0.244, 0]], enamel),
+    turned([[0.02, 0.17], [0.058, 0.142], [0.103, 0.122], [0.152, 0.092], [0.194, 0.057], [0.226, 0.021], [0.24, 0.001]], inner),
     turned([[0, -0.012], [0.03, 0], [0.042, 0.03], [0.03, 0.07], [0.015, 0.1], [0, 0.1]], bulb),
     rod(0.0045, 0.0045, 1.6, s.black, 0, 1, 0, 8),
   );

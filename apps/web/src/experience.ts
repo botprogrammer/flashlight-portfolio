@@ -36,6 +36,9 @@ export async function startExperience({ aim, canvas, ring, keys, reducedMotion, 
   const hold = new Hold();
   const arc = ring.querySelector<SVGCircleElement>('.fill')!;
   let sinceFound = 0, sinceCaption = 0, ending = -1, ringLevel = 0;
+  /** An object whose caption has said its piece. It stays quiet until the light leaves it. */
+  let quiet: HotId | null = null;
+  let still = 0, lastX = 0, lastY = 0;
 
   function discover(id: HotId) {
     room.setAwake(id, true);
@@ -59,12 +62,19 @@ export async function startExperience({ aim, canvas, ring, keys, reducedMotion, 
 
     const target = s.moved && s.phase !== 'ending' ? under(px, py, room.rects, Math.min(w, h) * 0.022) : null;
     const known = target !== null && (target === 'secret' ? s.secret : s.found.includes(target));
+    if (target !== quiet) quiet = null;
+    still = Math.hypot(px - lastX, py - lastY) > 3 ? 0 : still + dt;
+    if (still === 0) { lastX = px; lastY = py; }
+    // Once the room is lit, a resting light should not keep a caption over the credits.
+    if (s.phase === 'lit' && s.caption && still > CAPTION_LINGERS) quiet = target;
     sinceCaption += dt;
     let progress = 0;
     if (known) {
       hold.update(null, dt);
-      sinceCaption = 0;
-      if (s.caption !== target) set({ caption: target });
+      if (quiet === null) {
+        sinceCaption = 0;
+        if (s.caption !== target) set({ caption: target });
+      }
     } else {
       const done = hold.update(target, dt);
       progress = done ? 1 : hold.progress;
@@ -85,13 +95,13 @@ export async function startExperience({ aim, canvas, ring, keys, reducedMotion, 
     } else room.setHint(null);
 
     // The ending waits for the last object to finish waking.
-    if (s.phase === 'dark' && s.found.length === OBJECT_IDS.length && sinceCaption >= 0) {
+    if (s.phase === 'dark' && s.found.length === OBJECT_IDS.length ) {
       ending = ending < 0 ? 0 : ending + dt;
       if (ending > 2.2) { ending = 0; set({ phase: 'ending' }); sound.lightsOn(); }
     } else if (s.phase === 'ending') {
       ending += dt;
       room.setCeiling(ceilingLevel(ending, reducedMotion), Math.max(0, 1 - ending / 0.6));
-      if (ending >= ENDING_SECONDS) set({ phase: 'lit', caption: null });
+      if (ending >= ENDING_SECONDS) { quiet = under(px, py, room.rects, Math.min(w, h) * 0.022); set({ phase: 'lit', caption: null }); }
     }
   }
 
