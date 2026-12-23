@@ -1,0 +1,20 @@
+{
+  "name": "@flashlight/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:preview": "vite build --mode artifact --outDir dist-preview",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@flashlight/shared": "^1.0.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.188.0"
+  }
+}

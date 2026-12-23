@@ -1,0 +1,15 @@
+{
+  "name": "@flashlight/relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --alias:@flashlight/shared=../../packages/shared/src/index.ts --outfile=dist/server.js",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@flashlight/shared": "^1.0.0",
+    "socket.io": "^4.8.4"
+  }
+}
